@@ -1,0 +1,168 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-14T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_spring_pedidos",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Spring Pedidos",
+      "description": "Coleção para testar a API spring-pedidos",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_spring_pedidos",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "cliente_id": 1,
+        "produto_id": 1,
+        "pedido_id": 1
+      },
+      "dataPropertyOrder": {
+        "&": ["base_url", "cliente_id", "produto_id", "pedido_id"]
+      },
+      "isPrivate": false,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_clientes",
+      "_type": "request_group",
+      "parentId": "wrk_spring_pedidos",
+      "name": "Clientes",
+      "metaSortKey": -3000
+    },
+    {
+      "_id": "req_clientes_list",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Listar clientes",
+      "method": "GET",
+      "url": "{{ base_url }}/clientes",
+      "headers": [],
+      "body": {},
+      "metaSortKey": -3100
+    },
+    {
+      "_id": "req_clientes_get",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Buscar cliente por id",
+      "method": "GET",
+      "url": "{{ base_url }}/clientes/{{ cliente_id }}",
+      "headers": [],
+      "body": {},
+      "metaSortKey": -3090
+    },
+    {
+      "_id": "req_clientes_post",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Criar cliente",
+      "method": "POST",
+      "url": "{{ base_url }}/clientes",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fulano de Tal\",\n  \"email\": \"fulano@example.com\"\n}"
+      },
+      "metaSortKey": -3080
+    },
+    {
+      "_id": "fld_produtos",
+      "_type": "request_group",
+      "parentId": "wrk_spring_pedidos",
+      "name": "Produtos",
+      "metaSortKey": -2000
+    },
+    {
+      "_id": "req_produtos_list",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ base_url }}/produtos",
+      "headers": [],
+      "body": {},
+      "metaSortKey": -2100
+    },
+    {
+      "_id": "req_produtos_get",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Buscar produto por id",
+      "method": "GET",
+      "url": "{{ base_url }}/produtos/{{ produto_id }}",
+      "headers": [],
+      "body": {},
+      "metaSortKey": -2090
+    },
+    {
+      "_id": "req_produtos_post",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Criar produto",
+      "method": "POST",
+      "url": "{{ base_url }}/produtos",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Camiseta Preta\",\n  \"precoAtual\": 79.90\n}"
+      },
+      "metaSortKey": -2080
+    },
+    {
+      "_id": "fld_pedidos",
+      "_type": "request_group",
+      "parentId": "wrk_spring_pedidos",
+      "name": "Pedidos",
+      "metaSortKey": -1000
+    },
+    {
+      "_id": "req_pedidos_list",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Listar pedidos",
+      "method": "GET",
+      "url": "{{ base_url }}/pedidos",
+      "headers": [],
+      "body": {},
+      "metaSortKey": -1100
+    },
+    {
+      "_id": "req_pedidos_get",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Buscar pedido por id",
+      "method": "GET",
+      "url": "{{ base_url }}/pedidos/{{ pedido_id }}",
+      "headers": [],
+      "body": {},
+      "metaSortKey": -1090
+    },
+    {
+      "_id": "req_pedidos_post",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Criar pedido",
+      "method": "POST",
+      "url": "{{ base_url }}/pedidos",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clienteId\": {{ cliente_id }},\n  \"itens\": [\n    {\n      \"produtoId\": {{ produto_id }},\n      \"quantidade\": 2\n    }\n  ]\n}"
+      },
+      "metaSortKey": -1080
+    }
+  ]
+}
